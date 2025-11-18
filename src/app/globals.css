@@ -2,25 +2,54 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --foreground: #0f172a;
+  --primary: #38bdf8;
+  --primary-dark: #0ea5e9;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* UploadThing Button Styles */
+[data-ut-element="button"],
+button[data-ut-element="button"],
+.ut-button {
+  background-color: #38bdf8 !important;
+  color: white !important;
+  padding: 0.75rem 1.5rem !important;
+  border-radius: 0.5rem !important;
+  font-weight: 500 !important;
+  font-size: 0.875rem !important;
+  transition: background-color 0.2s !important;
+  border: none !important;
+  cursor: pointer !important;
+  display: inline-block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  min-width: 120px !important;
+  min-height: 40px !important;
+}
+
+[data-ut-element="button"]:hover,
+button[data-ut-element="button"]:hover,
+.ut-button:hover {
+  background-color: #0ea5e9 !important;
+}
+
+[data-ut-element="button"]:disabled,
+button[data-ut-element="button"]:disabled,
+.ut-button:disabled {
+  opacity: 0.6 !important;
+  cursor: not-allowed !important;
+}
+
+/* Ensure UploadThing container is visible */
+[data-ut-element],
+.ut-allowed-content {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
 }

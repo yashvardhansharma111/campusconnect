@@ -1,36 +1,141 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Campus Connect Hub
+
+A full-stack Next.js 14 application for campus community features including Lost & Found, Notes Sharing, and Events management.
+
+## Features
+
+- 🔐 **Authentication**: JWT-based authentication for students and admins
+- 📦 **Lost & Found**: Report and browse lost items with image uploads
+- 📚 **Notes Sharing**: Upload and share study notes (PDFs)
+- 📅 **Events**: Admin-managed campus events
+- 🎨 **Modern UI**: Clean, minimalistic design with Tailwind CSS
+
+## Tech Stack
+
+- **Framework**: Next.js 14 (App Router)
+- **Styling**: Tailwind CSS
+- **Database**: MongoDB with Mongoose
+- **Authentication**: JWT tokens stored in HttpOnly cookies
+- **File Uploads**: UploadThing
+- **Password Hashing**: bcryptjs
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
 
+- Node.js 18+ 
+- MongoDB (local or cloud instance)
+- UploadThing account (for file uploads)
+
+### Installation
+
+1. Clone the repository:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone <repository-url>
+cd CampusConnect
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Install dependencies:
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Set up environment variables:
+```bash
+cp .env.example .env.local
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Edit `.env.local` with your configuration:
+- `MONGODB_URI`: Your MongoDB connection string
+- `JWT_SECRET`: Secret key for student JWT tokens
+- `ADMIN_JWT_SECRET`: Secret key for admin JWT tokens
+- `UPLOADTHING_SECRET`: Your UploadThing secret
+- `UPLOADTHING_TOKEN`: Your UploadThing token
 
-## Learn More
+4. Run the development server:
+```bash
+npm run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+5. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Admin Credentials
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Email**: `admin@campus.com`
+- **Password**: `admin123`
 
-## Deploy on Vercel
+## Project Structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```
+src/
+├── app/
+│   ├── (auth)/
+│   │   ├── login/
+│   │   └── signup/
+│   ├── api/
+│   │   ├── auth/
+│   │   ├── lost/
+│   │   ├── notes/
+│   │   ├── events/
+│   │   ├── admin/
+│   │   └── uploadthing/
+│   ├── dashboard/
+│   ├── lost/
+│   ├── notes/
+│   ├── events/
+│   └── admin/
+├── components/
+│   ├── Navbar.tsx
+│   ├── Input.tsx
+│   ├── Button.tsx
+│   └── Card.tsx
+├── lib/
+│   ├── db.ts
+│   ├── jwt.ts
+│   ├── authMiddleware.ts
+│   ├── adminMiddleware.ts
+│   ├── uploadthing.ts
+│   └── models/
+└── middleware.ts
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## API Routes
+
+### Authentication
+- `POST /api/auth/signup` - Student registration
+- `POST /api/auth/login` - Student/Admin login
+- `POST /api/auth/logout` - Logout
+
+### Lost & Found
+- `GET /api/lost/list` - Get all lost items
+- `POST /api/lost/create` - Create a lost item
+
+### Notes
+- `GET /api/notes/list` - Get all notes
+- `POST /api/notes/upload` - Upload a note
+
+### Events
+- `GET /api/events/list` - Get all events
+- `POST /api/events/create` - Create an event (Admin only)
+
+### Admin
+- `GET /api/admin/stats` - Get dashboard statistics (Admin only)
+
+## Development
+
+### Build for Production
+
+```bash
+npm run build
+npm start
+```
+
+### Linting
+
+```bash
+npm run lint
+```
+
+## License
+
+MIT
