@@ -19,24 +19,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // OTP is required for login (should be verified before reaching here)
-    if (!otp) {
-      return NextResponse.json(
-        { error: 'OTP verification required' },
-        { status: 400 }
-      );
-    }
-    
-    // Verify OTP (this will also remove it from cache)
-    const isOTPValid = verifyOTP(email, otp, 'login');
-    if (!isOTPValid) {
-      return NextResponse.json(
-        { error: 'Invalid or expired OTP' },
-        { status: 400 }
-      );
-    }
-
-    // Check if admin login
+    // Check if admin login first - admin doesn't need OTP
     if (email === ADMIN_EMAIL && password === ADMIN_PASSWORD) {
       const token = generateToken(
         {
@@ -62,6 +45,23 @@ export async function POST(request: NextRequest) {
 
       console.log('✅ Login: Admin token cookie set successfully');
       return response;
+    }
+
+    // For students, OTP is required
+    if (!otp) {
+      return NextResponse.json(
+        { error: 'OTP verification required' },
+        { status: 400 }
+      );
+    }
+    
+    // Verify OTP for students (this will also remove it from cache)
+    const isOTPValid = verifyOTP(email, otp, 'login');
+    if (!isOTPValid) {
+      return NextResponse.json(
+        { error: 'Invalid or expired OTP' },
+        { status: 400 }
+      );
     }
 
     // Student login

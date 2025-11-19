@@ -32,7 +32,22 @@ export default function LoginPage() {
       });
 
       if (response.data.valid) {
-        // Credentials are valid, send OTP
+        // If admin, login directly without OTP
+        if (response.data.role === 'admin') {
+          const loginResponse = await axios.post('/api/auth/login', {
+            email: formData.email,
+            password: formData.password,
+          }, {
+            withCredentials: true,
+          });
+          
+          if (loginResponse.data.role === 'admin') {
+            window.location.href = '/admin/dashboard';
+          }
+          return;
+        }
+
+        // For students, send OTP
         setPendingCredentials({ email: formData.email, password: formData.password });
         
         // Send OTP
